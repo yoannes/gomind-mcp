@@ -18,6 +18,8 @@ Always use namespaced IDs: `type:id` (example `person:maya`, `project:atlas`). D
 
 Call `list_collections` before writing to a named collection. Omit `collection` or pass `""` for the default bucket. Pass a code to target another collection the user can access. Use `get_collection_schema` to read that collection's mode and schema.
 
+Collection management needs manage access and the `collections:write` scope. Publish a schema with the current `schema_version` from `get_collection` as `if_schema_version`; it fails without changes if existing facts violate it. Ordinary writes to a structured collection's `index_subject` are rejected: only after the user asks for an index change, read it with `get_collection_index`, then call `mutate_collection_index` with `confirm_index_change: true`, `if_schema_version`, and exactly one action (pass refs and `if_object` for updates).
+
 ## Index
 
 Before writing, recall `index:<code>` (`index:default` for the default bucket) and follow it. If that subject has no facts, create `readme` and `storage_rules` for how to use the collection. When rules change, update that fact; do not add a second copy.
@@ -31,6 +33,9 @@ Before writing, recall `index:<code>` (`index:default` for the default bucket) a
 - `update` — rewrite a fact by subject, predicate, and ref
 - `list_collections` — collection codes for this org
 - `get_collection_schema` — collection mode and schema
+- `create_collection` / `get_collection` / `update_collection` — create, read, or edit collection settings
+- `publish_collection_schema` — publish a structured schema revision
+- `get_collection_index` / `mutate_collection_index` — read or edit the collection index
 - `forget` / `forget_many` / `forget_entity` — delete (destructive)
 - `file_create` / `file_create_many` / `file_get` / `file_list` / `file_update` / `file_delete` — organization files
 

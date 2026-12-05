@@ -8,8 +8,8 @@ GoMind is a **remote** MCP server. There is no source to compile and no package 
 2. Transport: Streamable HTTP (sometimes labelled HTTP or remote). Not stdio, not SSE-only, not a shell command.
 3. URL: `https://mcp.gominddb.com`
 4. Do not set an API key, bearer token, or env var. Auth is browser OAuth on first tool use.
-5. After the server is saved, call a cheap read tool such as `list_collections`. Cline should open a browser. The user signs in at GoMind, picks an organization, and approves `facts:read` (and `facts:write` / files scopes if they want writes).
-6. Confirm the tool list appears (17 tools: remember, remember_many, get_job, recall, recall_connections, update, list_collections, get_collection_schema, forget, forget_many, forget_entity, file_create, file_create_many, file_get, file_list, file_update, file_delete).
+5. After the server is saved, call a cheap read tool such as `list_collections`. Cline should open a browser. The user signs in at GoMind, picks an organization, and approves `facts:read` (and `facts:write` / files scopes if they want writes, `collections:write` to manage collections).
+6. Confirm the tool list appears (23 tools: remember, remember_many, get_job, recall, recall_connections, update, list_collections, get_collection_schema, create_collection, get_collection, update_collection, publish_collection_schema, get_collection_index, mutate_collection_index, forget, forget_many, forget_entity, file_create, file_create_many, file_get, file_list, file_update, file_delete).
 
 Equivalent `mcp.json`:
 
